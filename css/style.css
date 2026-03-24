@@ -1,0 +1,195 @@
+/* --- VARIABLES Y RESET --- */
+:root {
+    --lime: #ccff00;          /* Verde Limón Brillante */
+    --lime-dark: #82a300;     /* Verde Limón para botones/hover */
+    --grey-dark: #212529;     /* Gris Oxford para textos y tablas */
+    --grey-light: #f8f9fa;    /* Gris muy claro para fondos */
+    --border-color: #dee2e6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ebebeb; /* Fondo de la app */
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--grey-dark);
+    /* IMPORTANTE: Espacio para que la barra fija no tape el contenido */
+    padding-top: 80px; 
+}
+
+/* --- BARRA DE NAVEGACIÓN (Navbar) --- */
+.navbar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 2000;
+    background-color: var(--grey-dark) !important;
+    border-bottom: 3px solid var(--lime);
+}
+
+.text-lime {
+    color: var(--lime) !important;
+}
+
+.btn-lime {
+    background-color: var(--lime);
+    color: #000;
+    font-weight: bold;
+    border: none;
+}
+
+.btn-lime:hover {
+    background-color: var(--lime-dark);
+    color: #fff;
+}
+
+.btn-outline-lime {
+    color: var(--lime);
+    border: 1px solid var(--lime);
+}
+
+.btn-outline-lime:hover {
+    background-color: var(--lime);
+    color: #000;
+}
+
+/* --- CONTENEDOR DE LA COTIZACIÓN (Hoja Blanca) --- */
+#cotizacion-container {
+    background-color: #ffffff;
+    max-width: 900px; /* Ancho ideal para lectura y PDF */
+    margin: 0 auto;
+    min-height: 1050px; /* Simula el largo de una hoja carta */
+    position: relative;
+}
+
+/* --- ESTILOS DE FORMULARIO EDITABLE --- */
+.editable-flat {
+    border: 1px solid transparent;
+    background-color: transparent;
+    border-radius: 4px;
+    padding: 4px 8px;
+    transition: all 0.2s ease;
+}
+
+.editable-flat:hover {
+    background-color: #f1f3f5;
+    border-color: #ddd;
+}
+
+.editable-flat:focus {
+    background-color: #fff;
+    border-color: var(--lime);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(204, 255, 0, 0.2);
+}
+
+/* Estilo para el Folio (más grande) */
+#folioCotizacion {
+    font-size: 1.5rem;
+    color: var(--grey-dark);
+    width: 150px;
+}
+
+/* --- TABLA DE CONCEPTOS --- */
+.table thead {
+    background-color: var(--grey-dark);
+    color: #fff;
+}
+
+.table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    padding: 12px;
+}
+
+.row-subtotal {
+    color: var(--grey-dark);
+}
+
+/* --- ÁREA DE NOTAS --- */
+.card.border-lime {
+    border-color: var(--lime) !important;
+}
+
+.card-header.bg-lime {
+    background-color: var(--lime) !important;
+    color: #000 !important;
+    font-size: 0.85rem;
+}
+
+#notesArea {
+    min-height: 120px;
+    height: auto;
+    padding: 15px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #444;
+    white-space: pre-wrap; /* Mantiene los saltos de línea al escribir */
+    word-wrap: break-word;
+}
+
+#notesArea:empty:before {
+    content: attr(placeholder);
+    color: #adb5bd;
+    font-style: italic;
+}
+
+/* --- TOTALES --- */
+.text-success {
+    color: #28a745 !important; /* Verde estándar para el total final */
+}
+
+.bg-light {
+    background-color: #f8f9fa !important;
+}
+
+/* --- CONFIGURACIÓN PARA EXPORTACIÓN PDF --- */
+@media print {
+    body {
+        padding-top: 0 !important;
+        background-color: white !important;
+    }
+
+    #cotizacion-container {
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Ocultar elementos marcados con .no-pdf durante la generación */
+    .no-pdf {
+        display: none !important;
+    }
+
+    /* Forzar que los colores de fondo de Bootstrap se vean en el PDF */
+    .table-dark {
+        background-color: #212529 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .bg-light {
+        background-color: #f8f9fa !important;
+        -webkit-print-color-adjust: exact;
+    }
+}
+
+/* Responsividad para móviles */
+@media (max-width: 768px) {
+    body {
+        padding-top: 130px; /* Más espacio en móviles por la barra colapsada */
+    }
+    
+    #cotizacion-container {
+        padding: 20px !important;
+    }
+}

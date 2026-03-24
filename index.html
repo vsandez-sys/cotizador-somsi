@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizador Digital | SOMSI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow no-pdf">
+        <div class="container-fluid">
+            <span class="navbar-brand fw-bold text-lime">SOMSI <span class="text-white">DIGITAL</span></span>
+            <div class="d-flex gap-2 flex-wrap">
+                <div class="input-group input-group-sm" style="width: 120px;">
+                    <span class="input-group-text bg-dark text-white border-secondary">IVA %</span>
+                    <input type="number" id="ivaPercent" class="form-control bg-dark text-white border-secondary" value="16">
+                </div>
+                <button class="btn btn-outline-lime btn-sm" id="btnToggleIva">Quitar IVA</button>
+                <button class="btn btn-outline-light btn-sm" id="btnToggleNotes">Notas</button>
+                <button class="btn btn-danger btn-sm" onclick="resetForm()">Limpiar</button>
+                <button class="btn btn-lime btn-sm" onclick="exportToPDF()">Descargar PDF</button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="cotizacion-container" class="container my-4 shadow-lg p-5 bg-white rounded">
+        
+        <header class="row mb-4 border-bottom pb-4">
+            <div class="col-sm-7">
+                <img src="img/logo.png" alt="Logo SOMSI" class="img-fluid mb-3" style="max-height: 75px;">
+                <h3 class="fw-bold mb-0 text-dark">SOMSI S.A. DE C.V.</h3>
+                <p class="text-muted small mb-1">
+                    PRESA MORELOS 1344, GRANJAS NUEVAS, MEXICALI B.C, 21390<br>
+                    RFC: SOM160728RU6 | Tel: (686) 144-5705
+                </p>
+                <div class="d-flex align-items-center mt-3">
+                    <span class="small fw-bold text-secondary me-2">ELABORÓ:</span>
+                    <input type="text" id="elaborador" class="form-control form-control-sm editable-flat w-75" placeholder="Nombre del responsable">
+                </div>
+            </div>
+            <div class="col-sm-5 text-sm-end mt-4 mt-sm-0">
+                <h1 class="text-lime-dark fw-bold mb-0">COTIZACIÓN</h1>
+                <div class="d-flex justify-content-sm-end align-items-center mt-1">
+                    <span class="fw-bold me-2">FOLIO:</span>
+                    <input type="text" id="folioCotizacion" class="form-control form-control-sm w-auto fw-bold text-end editable-flat h4 mb-0" value="#0001">
+                </div>
+                <p class="text-muted small">Fecha: <span id="currentDate">--/--/----</span></p>
+            </div>
+        </header>
+
+        <section class="mb-4">
+            <div class="p-3 bg-light rounded border">
+                <h6 class="text-uppercase fw-bold text-secondary border-bottom pb-2 small">Información del Cliente</h6>
+                <div class="row g-3 pt-2">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control form-control-sm editable-flat" placeholder="Cliente / Razón Social">
+                    </div>
+                    <div class="col-md-6">
+                        <input type="email" class="form-control form-control-sm editable-flat" placeholder="Correo electrónico">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-4">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th style="width: 15%;">N° Parte</th>
+                            <th>Descripción</th>
+                            <th style="width: 10%;">Unidad</th>
+                            <th style="width: 10%;">Cant.</th>
+                            <th style="width: 15%;">P. Unitario</th>
+                            <th style="width: 15%;">Total</th>
+                            <th class="no-pdf" style="width: 40px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemsBody"></tbody>
+                </table>
+            </div>
+            <button class="btn btn-dark btn-sm no-pdf" onclick="addRow()">+ Agregar Concepto</button>
+        </section>
+
+        <section id="sectionNotes" class="mb-4 d-none">
+            <div class="card border-lime">
+                <div class="card-header bg-lime text-dark fw-bold py-1 small">NOTAS Y CONDICIONES</div>
+                <div class="card-body p-0">
+                    <div id="notesArea" contenteditable="true" class="p-3" placeholder="Escriba aquí los términos comerciales..."></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="row justify-content-end mt-4">
+            <div class="col-md-5">
+                <div class="border-top border-dark pt-3">
+                    <div class="d-flex justify-content-between mb-2 px-2">
+                        <span>Subtotal:</span>
+                        <span id="subtotalDisplay" class="fw-bold">$0.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2 px-2" id="ivaRow">
+                        <span>IVA (<span id="ivaLabel">16</span>%):</span>
+                        <span id="ivaDisplay" class="fw-bold">$0.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between p-3 bg-light border rounded">
+                        <span class="h4 mb-0 fw-bold">TOTAL:</span>
+                        <span id="totalDisplay" class="h4 mb-0 fw-bold text-success">$0.00</span>
+                    </div>
+                </div>
+                <p class="text-center text-muted mt-3 small">Vigencia: 15 días a partir de la fecha estipulada.</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
